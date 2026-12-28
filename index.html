@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f0">
+    <meta name="description" content="A quiet, private space to check in with yourself and keep a personal mood journal.">
+    <title>Daylight — Mood journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>daylight</span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span>Your journal stays on this device</span>
+      </header>
+
+      <main>
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <p class="eyebrow" id="today-label"></p>
+            <h1 id="welcome-title">Make space for<br><span>how you feel.</span></h1>
+            <p class="welcome-description">A small check-in can help you notice the shape of your days. Start wherever you are.</p>
+          </div>
+          <div class="summary-card" aria-label="Journal summary">
+            <div class="summary-sun" aria-hidden="true">☼</div>
+            <p class="summary-label">A little reflection adds up</p>
+            <div class="summary-stats">
+              <div><strong id="entry-count">0</strong><span>entries</span></div>
+              <div class="summary-divider" aria-hidden="true"></div>
+              <div><strong id="recent-count">0</strong><span>last 7 days</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="check-in-card" aria-labelledby="check-in-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">YOUR CHECK-IN</p>
+                <h2 id="check-in-title">How are you feeling?</h2>
+              </div>
+              <span class="step-badge" aria-hidden="true">01</span>
+            </div>
+
+            <form id="entry-form">
+              <fieldset class="mood-fieldset">
+                <legend class="sr-only">Choose a mood</legend>
+                <div class="mood-grid" id="mood-options"></div>
+              </fieldset>
+
+              <label class="note-label" for="entry-note">Anything on your mind? <span>Optional</span></label>
+              <textarea id="entry-note" name="note" rows="3" maxlength="280" placeholder="A thought, a moment, or just a few words…"></textarea>
+              <div class="form-footer">
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                <button class="save-button" type="submit">Save check-in <span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="journal-section" aria-labelledby="journal-title">
+            <div class="section-heading journal-heading">
+              <div>
+                <p class="eyebrow">YOUR JOURNAL</p>
+                <h2 id="journal-title">Recent moments</h2>
+              </div>
+              <span class="journal-count" id="journal-count">0 moments</span>
+            </div>
+            <div class="entry-list" id="entry-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>One day at a time.</span>
+        <span>Made for your own pace <span aria-hidden="true">✳</span></span>
+      </footer>
+    </div>
+  </body>
+</html>
